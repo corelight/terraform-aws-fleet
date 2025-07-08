@@ -9,9 +9,9 @@ resource "aws_security_group" "alb_security_group" {
 
   # Allow outbound traffic to instances
   egress {
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
     cidr_blocks = [data.aws_vpc.selected.cidr_block]
   }
 

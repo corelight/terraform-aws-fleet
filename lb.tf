@@ -4,7 +4,7 @@ resource "aws_lb" "fleet_alb" {
   load_balancer_type = "application"
   subnets            = var.public_subnets
   security_groups    = [aws_security_group.alb_security_group.id]
-  
+
   drop_invalid_header_fields = true
 }
 

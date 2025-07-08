@@ -8,10 +8,10 @@ data "aws_availability_zones" "available" {
 }
 
 data "aws_ami" "ubuntu_ami" {
-  owners = [var.aws_ami_owner]
+  owners      = [var.aws_ami_owner]
   most_recent = true
   filter {
     name   = "name"
-    values = [ var.aws_ami_name ]
+    values = [var.aws_ami_name]
   }
 }

@@ -16,6 +16,6 @@ resource "aws_instance" "fleet_instance" {
   }
 
   tags = {
-    Name    = "${var.fleet_instance_name}"
+    Name = "${var.fleet_instance_name}"
   }
 }
