@@ -1,0 +1,169 @@
+# Networking
+
+variable "vpc_id" {
+  description = "The ID of the VPC where resources will be deployed."
+  type        = string
+}
+
+variable "public_subnets" {
+  description = "List of subnet IDs where the ALB will be deployed."
+  type        = list(string)
+}
+
+variable "private_subnet" {
+  description = "The ID of the subnet where Fleet instance will be deployed."
+  type        = string
+}
+
+variable "route53_zone_name" {
+  description = "The Route53 hosted zone name (e.g., example.com.)."
+  type        = string
+}
+
+variable "subdomain" {
+  description = "Subdomain for Fleet to be prefixed to the hosted zone name (e.g., fleet)."
+  type        = string
+  default     = "fleet"
+}
+
+variable "certificate_arn" {
+  description = "ACM certificate ARN for HTTPS. Optional; if not provided, users will see a browser warning when accessing Fleet."
+  type        = string
+  default     = ""
+}
+
+# EC2 Deployment
+
+variable "aws_key_pair_name" {
+  description = "The name of the AWS key pair for accessing Fleet instances."
+  type        = string
+}
+
+variable "aws_region" {
+  description = "AWS region for resource deployment."
+  type        = string
+  default     = "us-east-2"
+}
+
+variable "aws_ami_owner" {
+  description = "AMI owner ID (default: Canonical)."
+  type        = string
+  default     = "099720109477"
+}
+
+variable "aws_ami_name" {
+  description = "AMI name pattern (default: Ubuntu 22.04 LTS)."
+  type        = string
+  default     = "ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"
+}
+
+variable "aws_ami_user" {
+  description = "Default user for the Ubuntu AMI."
+  type        = string
+  default     = "ubuntu"
+}
+
+variable "aws_ec2_size" {
+  description = "EC2 instance type/size. Follow documentation for Fleet to determine the appropriate size."
+  type        = string
+  default     = "t3.large"
+}
+
+variable "aws_volume_size" {
+  description = "Root EBS volume size (GB)."
+  type        = number
+  default     = 50
+}
+
+# Fleet Configuration
+
+variable "community_string" {
+  description = "Fleet community string."
+  type        = string
+}
+
+variable "fleet_username" {
+  description = "Fleet admin username."
+  type        = string
+}
+
+variable "fleet_password" {
+  description = "Fleet admin password."
+  type        = string
+  sensitive   = true
+}
+
+variable "fleet_api_password" {
+  description = "API password for Fleet."
+  type        = string
+  sensitive   = true
+}
+
+variable "fleet_certificate_file_path" {
+  description = "Path to the Fleet certificate file."
+  type        = string
+}
+
+variable "fleet_sensor_license_file_path" {
+  description = "Path to the Fleet sensor license file."
+  type        = string
+}
+
+variable "fleet_version" {
+  description = "The version of Fleet to deploy."
+  type        = string
+  default     = "28.2.2"
+}
+
+# RADIUS Authentication
+
+variable "radius_enable" {
+  description = "Enable RADIUS authentication. Optional; if not set, RADIUS will not be configured."
+  type        = bool
+  default     = false
+}
+
+variable "radius_address" {
+  description = "RADIUS server address and port (e.g., 1.2.3.4:1812). If RADIUS is enabled, this must be set."
+  type        = string
+  default     = ""
+}
+
+variable "radius_shared_secret" {
+  description = "RADIUS shared secret. If RADIUS is enabled, this must be set."
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
+# Naming Conventions
+
+variable "fleet_instance_name" {
+  description = "The Fleet instance name."
+  type        = string
+  default     = "corelight-fleet"
+}
+
+variable "fleet_alb_name" {
+  description = "The name of the Fleet ALB."
+  type        = string
+  default     = "corelight-fleet-alb"
+}
+
+variable "fleet_lb_target_group_name" {
+  description = "The name of the Fleet ALB target group."
+  type        = string
+  default     = "corelight-fleet-tg"
+}
+
+variable "fleet_alb_security_group_name" {
+  description = "Name of the security group used by the ALB."
+  type        = string
+  default     = "corelight-fleet-alb-security-group"
+}
+
+variable "fleet_instance_security_group_name" {
+  description = "Name of the security group used by the Fleet instance."
+  type        = string
+  default     = "corelight-fleet-instance-security-group"
+}

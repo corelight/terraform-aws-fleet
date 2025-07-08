@@ -1,0 +1,5 @@
+misconfigurations:
+  - id: AVD-AWS-0104
+    statement: public egress traffic is allowed to the internet
+  - id: AVD-AWS-0053
+    statement: allow for public load balancer exposure
