@@ -38,8 +38,6 @@ module "fleet" {
 The variables for this module all have default values that can be overwritten
 to meet your naming and compliance standards.
 
-(example will come in next PR)
-
 ## License
 
 The project is licensed under the [MIT][] license.

@@ -4,7 +4,7 @@ resource "aws_instance" "fleet_instance" {
   key_name               = var.aws_key_pair_name
   user_data              = module.fleet_config.cloudinit_config.rendered
   subnet_id              = var.private_subnet
-  vpc_security_group_ids = [aws_security_group.instance_security_group.id]
+  vpc_security_group_ids = [local.instance_sg_id]
 
   metadata_options {
     http_tokens = "required"

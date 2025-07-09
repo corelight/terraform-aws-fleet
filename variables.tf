@@ -32,6 +32,36 @@ variable "certificate_arn" {
   default     = ""
 }
 
+variable "alb_security_group_id" {
+  description = "Optional: Existing ALB security group ID to use"
+  type        = string
+  default     = null
+}
+
+variable "instance_security_group_id" {
+  description = "Optional: Existing instance security group ID to use"
+  type        = string
+  default     = null
+}
+
+variable "alb_https_ingress_cidr_blocks" {
+  description = "List of CIDR blocks allowed to access ALB on HTTPS (443)"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "alb_api_ingress_cidr_blocks" {
+  description = "List of CIDR blocks allowed to access Fleet API on port 1443"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "admin_cidr_blocks" {
+  description = "List of CIDR blocks for admin access to Fleet instance (e.g., your home or office IP)."
+  type        = list(string)
+  default     = []
+}
+
 # EC2 Deployment
 
 variable "aws_key_pair_name" {

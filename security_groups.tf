@@ -1,71 +1,97 @@
-# ALB Security Group - Internet-facing
-data "aws_vpc" "selected" {
-  id = var.vpc_id
-}
-
 resource "aws_security_group" "alb_security_group" {
+  count  = var.alb_security_group_id == null ? 1 : 0
   name   = var.fleet_alb_security_group_name
   vpc_id = var.vpc_id
-
-  # Allow outbound traffic to instances
-  egress {
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = [data.aws_vpc.selected.cidr_block]
-  }
-
-  # Allow inbound HTTPS from internet
-  ingress {
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
 
   tags = {
     Name = var.fleet_alb_security_group_name
   }
 }
 
-# Instance Security Group - Internal
 resource "aws_security_group" "instance_security_group" {
+  count  = var.instance_security_group_id == null ? 1 : 0
   name   = var.fleet_instance_security_group_name
   vpc_id = var.vpc_id
-
-  # Allow all outbound traffic
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow HTTPS from ALB
-  ingress {
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    security_groups = [aws_security_group.alb_security_group.id]
-  }
-
-  # Allow Fleet API access from internet (direct access)
-  ingress {
-    from_port   = 1443
-    to_port     = 1443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow admin access from your IP
-  ingress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["${chomp(data.http.local_ip.response_body)}/32"]
-  }
 
   tags = {
     Name = var.fleet_instance_security_group_name
   }
+}
+
+# Use provided SGs or the ones we create
+locals {
+  alb_sg_id      = var.alb_security_group_id != null ? var.alb_security_group_id : aws_security_group.alb_security_group[0].id
+  instance_sg_id = var.instance_security_group_id != null ? var.instance_security_group_id : aws_security_group.instance_security_group[0].id
+}
+
+# ALB SG Rules
+resource "aws_security_group_rule" "alb_https_ingress" {
+  count             = var.alb_security_group_id == null ? 1 : 0
+  type              = "ingress"
+  from_port         = 443
+  to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = var.alb_https_ingress_cidr_blocks
+  security_group_id = local.alb_sg_id
+}
+
+resource "aws_security_group_rule" "alb_api_ingress" {
+  count             = var.alb_security_group_id == null ? 1 : 0
+  type              = "ingress"
+  from_port         = 1443
+  to_port           = 1443
+  protocol          = "tcp"
+  cidr_blocks       = var.alb_api_ingress_cidr_blocks
+  security_group_id = local.alb_sg_id
+}
+
+resource "aws_security_group_rule" "alb_all_egress" {
+  count             = var.alb_security_group_id == null ? 1 : 0
+  type              = "egress"
+  from_port         = 443
+  to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = local.alb_sg_id
+}
+
+# Instance SG Rules
+resource "aws_security_group_rule" "instance_all_egress" {
+  count             = var.instance_security_group_id == null ? 1 : 0
+  type              = "egress"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = local.instance_sg_id
+}
+
+resource "aws_security_group_rule" "instance_https_from_alb" {
+  count                    = var.instance_security_group_id == null ? 1 : 0
+  type                     = "ingress"
+  from_port                = 443
+  to_port                  = 443
+  protocol                 = "tcp"
+  source_security_group_id = local.alb_sg_id
+  security_group_id        = local.instance_sg_id
+}
+
+resource "aws_security_group_rule" "instance_fleet_api_ingress" {
+  count                    = var.instance_security_group_id == null ? 1 : 0
+  type                     = "ingress"
+  from_port                = 1443
+  to_port                  = 1443
+  protocol                 = "tcp"
+  source_security_group_id = local.alb_sg_id
+  security_group_id        = local.instance_sg_id
+}
+
+resource "aws_security_group_rule" "instance_admin_ingress" {
+  count             = var.instance_security_group_id == null && length(var.admin_cidr_blocks) > 0 ? 1 : 0
+  type              = "ingress"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = var.admin_cidr_blocks
+  security_group_id = local.instance_sg_id
 }

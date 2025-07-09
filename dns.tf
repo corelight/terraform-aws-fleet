@@ -1,7 +1,3 @@
-data "aws_route53_zone" "selected" {
-  name = var.route53_zone_name
-}
-
 resource "aws_route53_record" "fleet_domain" {
   zone_id = data.aws_route53_zone.selected.zone_id
   name    = "${var.subdomain}.${var.route53_zone_name}"

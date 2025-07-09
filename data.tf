@@ -1,10 +1,13 @@
-# Use current external IP for full Fleet access via SG
-data "http" "local_ip" {
-  url = "https://ipv4.icanhazip.com"
-}
-
 data "aws_availability_zones" "available" {
   state = "available"
+}
+
+data "aws_route53_zone" "selected" {
+  name = var.route53_zone_name
+}
+
+data "aws_vpc" "selected" {
+  id = var.vpc_id
 }
 
 data "aws_ami" "ubuntu_ami" {
