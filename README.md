@@ -19,7 +19,6 @@ module "fleet" {
   subdomain             = "fleet"
   certificate_arn       = "<acm certificate arn>"
   aws_key_pair_name     = "<key pair name>"
-  aws_region            = "us-east-2"
   fleet_username        = "<fleet admin username>"
   fleet_password        = "<fleet admin password>"
   fleet_api_password    = "<fleet API password>"

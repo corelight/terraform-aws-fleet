@@ -69,12 +69,6 @@ variable "aws_key_pair_name" {
   type        = string
 }
 
-variable "aws_region" {
-  description = "AWS region for resource deployment."
-  type        = string
-  default     = "us-east-2"
-}
-
 variable "aws_ami_owner" {
   description = "AMI owner ID (default: Canonical)."
   type        = string
