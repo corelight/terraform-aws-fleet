@@ -2,8 +2,6 @@
 
 Terraform for Corelight's AWS Fleet Deployment.
 
-<img src="docs/overview.png" alt="overview">
-
 ## Usage
 
 ```terraform
