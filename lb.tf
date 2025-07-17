@@ -61,6 +61,18 @@ resource "aws_lb_target_group" "fleet_api_tg" {
   port     = 1443
   protocol = "HTTPS"
   vpc_id   = var.vpc_id
+
+  health_check {
+    protocol            = "HTTPS"
+    port                = "1443"
+    path                = "/"
+    interval            = 30
+    unhealthy_threshold = 5
+    healthy_threshold   = 2
+    matcher             = "404"
+    enabled             = true
+  }
+
 }
 
 resource "aws_lb_target_group_attachment" "fleet" {
