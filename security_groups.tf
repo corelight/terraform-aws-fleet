@@ -45,11 +45,21 @@ resource "aws_security_group_rule" "alb_api_ingress" {
   security_group_id = local.alb_sg_id
 }
 
-resource "aws_security_group_rule" "alb_all_egress" {
+resource "aws_security_group_rule" "alb_https_egress" {
   count             = var.alb_security_group_id == null ? 1 : 0
   type              = "egress"
   from_port         = 443
   to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = local.alb_sg_id
+}
+
+resource "aws_security_group_rule" "alb_api_egress" {
+  count             = var.alb_security_group_id == null ? 1 : 0
+  type              = "egress"
+  from_port         = 1443
+  to_port           = 1443
   protocol          = "tcp"
   cidr_blocks       = ["0.0.0.0/0"]
   security_group_id = local.alb_sg_id
