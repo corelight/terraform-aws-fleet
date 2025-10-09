@@ -3,7 +3,7 @@ module "fleet_config" {
 
   fleet_certificate    = file(var.fleet_certificate_file_path)
   fleet_sensor_license = file(var.fleet_sensor_license_file_path)
-  api_password         = var.fleet_api_password
+  community_string     = var.community_string
   fleet_password       = var.fleet_password
   fleet_username       = var.fleet_username
 

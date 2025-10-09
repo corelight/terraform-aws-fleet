@@ -19,7 +19,7 @@ module "fleet" {
   aws_key_pair_name     = "<key pair name>"
   fleet_username        = "<fleet admin username>"
   fleet_password        = "<fleet admin password>"
-  fleet_api_password    = "<fleet API password>"
+  community_string      = "<community string for sensor pairing>"
   fleet_certificate_file_path = "<path to fleet certificate file>"
   fleet_sensor_license_file_path = "<path to sensor license file>"
 

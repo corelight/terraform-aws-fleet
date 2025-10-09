@@ -102,7 +102,7 @@ variable "aws_volume_size" {
 # Fleet Configuration
 
 variable "community_string" {
-  description = "Fleet community string."
+  description = "Fleet community string for sensor pairing."
   type        = string
 }
 
@@ -113,12 +113,6 @@ variable "fleet_username" {
 
 variable "fleet_password" {
   description = "Fleet admin password."
-  type        = string
-  sensitive   = true
-}
-
-variable "fleet_api_password" {
-  description = "API password for Fleet."
   type        = string
   sensitive   = true
 }
